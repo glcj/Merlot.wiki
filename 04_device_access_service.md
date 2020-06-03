@@ -2,7 +2,7 @@
 
 ## Introduction Device Acces Service
 
-### Using the Config Service
+### Using the 'Config' service for permanent connections.
 
 ```
 karaf@root()> config --help
@@ -33,38 +33,9 @@ com.ceos.merlot.modbus.dev
 com.ceos.merlot.modbus.sim
 com.ceos.merlot.modbus.svr
 jmx.acl
-jmx.acl.java.lang.Memory
-jmx.acl.org.apache.karaf.bundle
-jmx.acl.org.apache.karaf.config
-jmx.acl.org.apache.karaf.security.jmx
-jmx.acl.osgi.compendium.cm
-org.apache.felix.eventadmin.impl.EventAdmin
-org.apache.felix.fileinstall.f08c9f3c-778d-4b02-a59b-7cb5e2c4f88d
-org.apache.karaf.audit
-org.apache.karaf.command.acl.bundle
-org.apache.karaf.command.acl.config
-org.apache.karaf.command.acl.feature
-org.apache.karaf.command.acl.jaas
-org.apache.karaf.command.acl.kar
-org.apache.karaf.command.acl.maven
-org.apache.karaf.command.acl.scope_bundle
-org.apache.karaf.command.acl.shell
-org.apache.karaf.command.acl.system
-org.apache.karaf.features
-org.apache.karaf.features.repos
-org.apache.karaf.jaas
-org.apache.karaf.kar
-org.apache.karaf.log
-org.apache.karaf.management
-org.apache.karaf.profile
-org.apache.karaf.shell
-org.apache.karaf.webconsole
-org.jolokia.osgi
-org.ops4j.pax.logging
-org.ops4j.pax.url.mvn
-org.ops4j.pax.url.war
-org.ops4j.pax.web
-profile
+.
+.
+.
 karaf@root()>
 ```
 
@@ -113,10 +84,30 @@ DETAILS
         This executes an ldap query like in config:list. If the result is exactly one config then it is edited.
 ```
 
+1.
+
+
 ```
 karaf@root()> config:edit --factory --alias AS01 com.ceos.merlot.das.devices
+```
+
+2.
+
+
+```
 karaf@root()> config:property-set AS01 's7://192.168.1.23/0/2,equipo_s7,equipo de prueba'
+```
+
+3.
+
+
+```
 karaf@root()> config:update
+```
+
+
+
+```
 karaf@root()> service:list Device
 [org.osgi.service.device.Device]
 --------------------------------
@@ -131,7 +122,7 @@ Provided by :
 Used by:
  Merlot :: das :: Device access service (193)
  Merlot :: s7 :: Driver implementation (213)
- ```
+```
 
 ```
 karaf@root()> config:list -s
@@ -145,6 +136,7 @@ jmx.acl
 .
 .
 .
+karaf@root()>
 ```
 
 But the most important thing is that the configuration file is already created in the 'etc' directory as 'com.ceos.merlot.das.devices-AS01.cfg'.
