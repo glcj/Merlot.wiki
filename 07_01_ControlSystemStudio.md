@@ -45,6 +45,25 @@ how | Array of strings with a description of the request methods supported for �
 stat | Array of strings with a description of the “status” part of the values returned by the archiver.values() call
 sevr | Array of structures with a description of the “severity” part of the values returned by the archiver.values() call
 
+The XML-RPC _archiver.info_ request
+
+```xml
+<?xml version="1.0"?>
+  <methodCall>
+  <methodName>archiver.info</methodName>
+  <params></params>
+  </methodCall>
+```
+
+The XML-RPC _archiver.info_ response
+
+```xml
+<?xml version="1.0"?>
+  <methodCall>
+  <methodName>archiver.info</methodName>
+  <params></params>
+  </methodCall>
+```
 
 #### archiver.archives
 
