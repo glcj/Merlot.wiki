@@ -2,26 +2,17 @@
 
 ### DataBrowser
 
-```css
-#button {
-    border: none;
-}
-```
-
-~~~~
-This is a
-piece of code
-in a block
-~~~~
-
-```
-This too
-```
-
-> Comentario
 
 
-Alineado  
+
+
+### XML-RPC Service
+
+[NOTE]
+====
+This document is mostly an extract from [1][2], so we recommend reviewing the document.
+====
+
 
 
 Method | Description
@@ -41,9 +32,9 @@ Field (node) | Description
 -------------|------------
 ver | Version number. The first released software uses ’1’.
 desc | Cute description that one can print
-how | Array of strings with a description of the request methods supported for ’how’ in the archiver.values() call.
-stat | Array of strings with a description of the “status” part of the values returned by the archiver.values() call
-sevr | Array of structures with a description of the “severity” part of the values returned by the archiver.values() call
+how | Array of strings with a description of the request methods supported for ’how’ in the _archiver.values()_ call.
+stat | Array of strings with a description of the “status” part of the values returned by the _archiver.values()_ call
+sevr | Array of structures with a description of the “severity” part of the values returned by the _archiver.values()_ call
 
 The XML-RPC _archiver.info_ request
 
@@ -58,11 +49,104 @@ The XML-RPC _archiver.info_ request
 The XML-RPC _archiver.info_ response
 
 ```xml
-<?xml version="1.0"?>
-  <methodCall>
-  <methodName>archiver.info</methodName>
-  <params></params>
-  </methodCall>
+<?xml version="1.0" encoding="UTF-8"?>
+<methodResponse>
+ <methodName>archiver.info</methodName>
+ <params>
+  <param><value><struct>
+  <member>
+   <name>ver</name>
+   <value><i4>1</i4></value>
+  </member>
+  <member>
+   <name>desc</name>
+   <value><string>Merlot IoTDB Connector</string></value>
+  </member>
+  <member>
+   <name>how</name>
+   <value><array><data>
+        <value><string>raw</string></value>
+        <value><string>spreadsheet</string></value>
+        <value><string>averaged</string></value>
+        <value><string>plot binning</string></value>
+        <value><string>linear</string></value>
+   </data></array></value>
+  </member>
+  <member>
+   <name>stat</name>
+   <value><array><data>
+        <value><string>NO ALARM</string></value>
+        <value><string>READ ALARM</string></value>
+        <value><string>WRITE ALARM</string></value>
+        <value><string>HIHI ALARM</string></value>
+        <value><string>LOLO ALARM</string></value>
+        <value><string>LOW ALARM</string></value>
+        <value><string>STATE ALARM</string></value>
+        <value><string>UDF ALARM</string></value>
+   </data></array></value>
+  </member>
+  <member>
+   <name>sevr</name>
+   <value><array><data>
+    <value><struct>
+     <member><name>num</name><value><i4>0</i4></value></member>
+     <member><name>sevr</name><value><string>NO ALARM</string></value></member>
+     <member><name>has_value</name><value><boolean>1</boolean></value></member>
+     <member><name>txt_stat</name><value><boolean>1</boolean></value></member>
+    </struct></value>
+    <value><struct>
+     <member><name>num</name><value><i4>1</i4></value></member>
+     <member><name>sevr</name><value><string>MINOR</string></value></member>
+     <member><name>has_value</name><value><boolean>1</boolean></value></member>
+     <member><name>txt_stat</name><value><boolean>1</boolean></value></member>
+    </struct></value>
+    <value><struct>
+     <member><name>num</name><value><i4>2</i4></value></member>
+     <member><name>sevr</name><value><string>MAJOR</string></value></member>
+     <member><name>has_value</name><value><boolean>1</boolean></value></member>
+     <member><name>txt_stat</name><value><boolean>1</boolean></value></member>
+    </struct></value>
+    <value><struct>
+     <member><name>num</name><value><i4>3</i4></value></member>
+     <member><name>sevr</name><value><string>INVALID</string></value></member>
+     <member><name>has_value</name><value><boolean>1</boolean></value></member>
+     <member><name>txt_stat</name><value><boolean>1</boolean></value></member>
+    </struct></value>
+    <value><struct>
+     <member><name>num</name><value><i4>3968</i4></value></member>
+     <member><name>sevr</name><value><string>EST_REPEAT</string></value></member>
+     <member><name>has_value</name><value><boolean>1</boolean></value></member>
+     <member><name>txt_stat</name><value><boolean>0</boolean></value></member>
+    </struct></value>
+    <value><struct>
+     <member><name>num</name><value><i4>3856</i4></value></member>
+     <member><name>sevr</name><value><string>REPEAT</string></value></member>
+     <member><name>has_value</name><value><boolean>1</boolean></value></member>
+     <member><name>txt_stat</name><value><boolean>0</boolean></value></member>
+    </struct></value>
+    <value><struct>
+     <member><name>num</name><value><i4>3904</i4></value></member>
+     <member><name>sevr</name><value><string>DISCONNECT</string></value></member>
+     <member><name>has_value</name><value><boolean>0</boolean></value></member>
+     <member><name>txt_stat</name><value><boolean>1</boolean></value></member>
+    </struct></value>
+    <value><struct>
+     <member><name>num</name><value><i4>3872</i4></value></member>
+     <member><name>sevr</name><value><string>ARCHIVE_OFF</string></value></member>
+     <member><name>has_value</name><value><boolean>0</boolean></value></member>
+     <member><name>txt_stat</name><value><boolean>1</boolean></value></member>
+    </struct></value>
+    <value><struct>
+     <member><name>num</name><value><i4>3848</i4></value></member>
+     <member><name>sevr</name><value><string>ARCHIVE_DISABLE</string></value></member>
+     <member><name>has_value</name><value><boolean>0</boolean></value></member>
+     <member><name>txt_stat</name><value><boolean>1</boolean></value></member>
+    </struct></value>
+   </data></array></value>
+  </member>
+  </struct></value></param>
+ </params>
+</methodResponse>
 ```
 
 #### archiver.archives
@@ -72,6 +156,20 @@ Field (node) | Description
 key | A numeric key that is used by the following routines to select the archive
 name | A description of the archive that one could e.g. use in a drop-down selector in a GUI application for allowing the user to select an archive.
 path | The path to the index file, valid on the file system where the data server runs. It might be meaningful to a few users who want to know exactly where the data resides, but it is seldom essential for XML-RPC clients to look at this
+
+
+The XML-RPC _archiver.archives_ request
+
+```xml
+<?xml version="1.0"?>
+  <methodCall>
+  <methodName>archiver.info</methodName>
+  <params></params>
+  </methodCall>
+```
+
+
+
 
 
 #### archiver.names
@@ -90,6 +188,23 @@ start_sec |
 start_nano
 end_sec |
 end_nano |
+
+The XML-RPC _archiver.names_ request
+
+```xml
+ <?xml version="1.0"?>
+ <methodCall>
+  <methodName>archiver.names</methodName>
+  <params>
+   <param>
+    <value><int>3</int></value>
+   </param>
+   <param>
+    <value>.*3.*</value>
+   </param>
+  </params>
+ </methodCall>
+```
 
 
 #### archiver.values
@@ -154,5 +269,5 @@ linear | 4 | Get linearly interpolated data from the archive, starting w/ ’sta
 
 
 ### Links
-
-1.
+1. Channel Archiver Manual. https://www.slac.stanford.edu/grp/cd/soft/epics/extensions/ChannelArchiver/
+2. EPICS Channel Archiver Manual. https://www.slac.stanford.edu/grp/cd/soft/epics/extensions/ChannelArchiver/manual.pdf
