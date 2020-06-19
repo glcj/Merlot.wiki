@@ -147,4 +147,25 @@ But the most important thing is that the configuration file is already created i
 
 ## PLC4X Modbus Driver
 
+Function Code | Description | Transport | Supported
+------------- | ----------- | --------- | ---------
+01 (0x01) | Read Coil Status | TCP/Serial |
+02 (0x02)| Read Input Status | TCP/Serial |
+03 (0x03)| Read Input Status | TCP/Serial |
+04 (0x04)| Read Input Registers | TCP/Serial |
+05 (0x05)| Force Single Coil | TCP/Serial |
+06 (0x06)| Preset Single Register | TCP/Serial |
+07 (0x07)| Read Exception Status | TCP/Serial |
+11 (0x0b)| Fetch Communications Event Counter | TCP/Serial |
+12 (0x0c)| Fetch Communications Event Log | TCP/Serial |
+15 (0x0f)| Force Multiple Coils | TCP/Serial |
+16 (0x10)| Present Multiple Registers | TCP/Serial |
+17 (0x11)| Report Slave ID | TCP/Serial |
+20 (0x14)| Read General Reference | TCP/Serial |
+21 (0x15)| Write General Reference | TCP/Serial |
+22 (0x16)| Mask Write 4X Register | TCP/Serial |
+23 (0x17)| Read/Write multiple registers | TCP/Serial |
+24 (0x18)| Read FIFO Queue | TCP/Serial |
+
+
 ## PLC4X S7 Driver

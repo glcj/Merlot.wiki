@@ -8,10 +8,8 @@
 
 ### XML-RPC Service
 
-[NOTE]
-====
-This document is mostly an extract from [1][2], so we recommend reviewing the document.
-====
+
+> This document is mostly an extract from [1][2], so we recommend reviewing the document.
 
 
 
@@ -161,15 +159,40 @@ path | The path to the index file, valid on the file system where the data serve
 The XML-RPC _archiver.archives_ request
 
 ```xml
-<?xml version="1.0"?>
-  <methodCall>
-  <methodName>archiver.info</methodName>
-  <params></params>
-  </methodCall>
+ <?xml version="1.0"?>
+ <methodCall>
+   <methodName>archiver.archives</methodName>
+   <params></params>
+ </methodCall>
 ```
 
+The XML-RPC _archiver.archives_ reponse
 
-
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<methodResponse>
+ <methodName>archiver.info</methodName>
+ <params>
+  <param><value><array><data>
+    <value><struct>
+     <member><name>key</name><value><i4>1</i4></value></member>
+     <member><name>name</name><value><string>grupo 1</string></value></member>
+     <member><name>path</name><value><string>root.site</string></value></member>
+    </struct></value>
+    <value><struct>
+     <member><name>key</name><value><i4>2</i4></value></member>
+     <member><name>name</name><value><string>grupo 2</string></value></member>
+     <member><name>path</name><value><string>root.ln</string></value></member>
+    </struct></value>
+    <value><struct>
+     <member><name>key</name><value><i4>3</i4></value></member>
+     <member><name>name</name><value><string>grupo 3</string></value></member>
+     <member><name>path</name><value><string>root.sgcc</string></value></member>
+    </struct></value>
+  </data></array></value></param>
+ </params>
+</methodResponse>
+```
 
 
 #### archiver.names
