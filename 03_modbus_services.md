@@ -105,15 +105,21 @@ suma=12,func,1,input-register:100:float,holding-register:104:float,holding-regis
 
 ### Signal function
 
+<img align="center" src="img/03_06.png">
 
-![03_03.png](img/03_06.png)
+Figure. 4
 
-![03_03.png](img/03_04.png)
+<img align="center" src="img/03_04.png">
 
-![03_03.png](img/03_05.png)
+Figure 5.
 
-![03_03.png](img/03_07.png)
+<img align="center" src="img/03_05.png">
 
+Figure 6.
+
+<img align="center" src="img/03_07.png">
+
+Figure 7.
 
  Accept the following variables:
 

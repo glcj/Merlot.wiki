@@ -149,8 +149,8 @@ But the most important thing is that the configuration file is already created i
 
 Function Code | Description | Transport | Supported
 ------------- | ----------- | --------- | ---------
-01 (0x01) | Read Coil Status | TCP/Serial |
-02 (0x02)| Read Input Status | TCP/Serial |
+01 (0x01) | Read Coil Status | TCP/Serial | X
+02 (0x02)| Read Input Status | TCP/Serial | X
 03 (0x03)| Read Input Status | TCP/Serial |
 04 (0x04)| Read Input Registers | TCP/Serial |
 05 (0x05)| Force Single Coil | TCP/Serial |
@@ -166,6 +166,7 @@ Function Code | Description | Transport | Supported
 22 (0x16)| Mask Write 4X Register | TCP/Serial |
 23 (0x17)| Read/Write multiple registers | TCP/Serial |
 24 (0x18)| Read FIFO Queue | TCP/Serial |
+
 
 
 ## PLC4X S7 Driver
